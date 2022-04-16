@@ -4,17 +4,15 @@
 
 Add the following to your static `traefik` config. 
 
-*As of `2022-04-15`:* you will need to use `localPlugins` rather than `plugins`. More information: https://traefik.io/blog/using-private-plugins-in-traefik-proxy-2-5/
-
 ```yaml
 pilot:
   token = "xxxx" # Update to your pilot token
 
 experimental:
   plugins:
-    rewritebody:
+    rewrite-body:
       modulename: "github.com/packruler/rewrite-body"
-      version: "v0.4.1"
+      version: "v0.5.0"
 ```
 
 ### (dynamic)/middleware.yml
@@ -24,7 +22,7 @@ http:
   middlewares:
     sonarr-theme:
       plugin:
-        rewritebody:
+        rewrite-body:
           rewrites:
             - regex: </head>
               replacement: <link rel="stylesheet" type="text/css" href="https://theme-park.dev/css/base/sonarr/{{ env "THEME" }}.css"></head>
