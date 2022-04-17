@@ -18,6 +18,11 @@ experimental:
 ### (dynamic)/middleware.yml
 
 ```yaml
+# We are able to utilize Go templates (https://pkg.go.dev/text/template) in here which can make defining these much easier
+
+# You can add the following line (including the comment flag (`#`) so YAML processing doesn't freak out
+# {{ $theme := "nord" }}
+
 http:
   middlewares:
     sonarr-theme:
@@ -25,7 +30,8 @@ http:
         rewrite-body:
           rewrites:
             - regex: </head>
-              replacement: <link rel="stylesheet" type="text/css" href="https://theme-park.dev/css/base/sonarr/{{ env "THEME" }}.css"></head>
+              # Now we can reference that variable in our regex replacement for easy consistency
+              replacement: <link rel="stylesheet" type="text/css" href="https://theme-park.dev/css/base/sonarr/{{ $theme }}.css"></head>
 ```
 
 In the above example you can set the environment variable `THEME` to the name of the theme you want to use. Update `sonarr` to match the app base.
