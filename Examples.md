@@ -12,7 +12,7 @@ experimental:
   plugins:
     rewrite-body:
       modulename: "github.com/packruler/rewrite-body"
-      version: "v0.5.0"
+      version: "v0.5.1"
 ```
 
 ### (dynamic)/middleware.yml
