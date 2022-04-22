@@ -71,4 +71,4 @@ http:
         content-security-policy: default-src 'self'; style-src 'self' 'unsafe-inline' theme-park.dev raw.githubusercontent.com use.fontawesome.com; img-src 'self' theme-park.dev raw.githubusercontent.com data:; script-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; font-src use.fontawesome.com;
 ```
 
-This is an example of how to set request headers to prioritize supported encoding. Brotli support is technically included but is not reliable yet.
+This is an example of how to set request headers to prioritize supported encoding.
